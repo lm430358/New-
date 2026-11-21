@@ -1,0 +1,99 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Booked &amp; Paid Posting Plan</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Layout: one narrow column of day sections; each post is a row with time, title, file buttons and caption copy. */
+:root{--bg:#f6f7fb;--surface:#ffffff;--ink:#0b1530;--muted:#5b6478;--line:#dde1ea;--gold:#b88d14;--gold-soft:#fbf3dc;--done:#2f7a4f;
+--display:"Playfair Display",Georgia,serif;--body:"Inter",system-ui,-apple-system,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a1022;--surface:#121a33;--ink:#eef1f8;--muted:#a3abc2;--line:#27304d;--gold:#e0b93e;--gold-soft:#2a2513;--done:#5cc489;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0a1022;--surface:#121a33;--ink:#eef1f8;--muted:#a3abc2;--line:#27304d;--gold:#e0b93e;--gold-soft:#2a2513;--done:#5cc489;color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 var(--body)}
+.wrap{max-width:720px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:24px 48px;display:grid;gap:28px}
+h1{font:700 1.9rem/1.15 var(--display);margin:0;text-wrap:balance}
+.lede{color:var(--muted);margin:6px 0 0}
+.how{background:var(--gold-soft);border-radius:12px;padding:14px 16px;display:grid;gap:6px}
+.how b{color:var(--ink)}
+.how ol{margin:0;padding-left:20px;display:grid;gap:4px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.count{color:var(--muted);font-size:.9rem;font-variant-numeric:tabular-nums}
+label.toggle{display:flex;gap:8px;align-items:center;font-size:.9rem;color:var(--muted)}
+section.day{display:grid;gap:10px}
+.dayname{font:600 .78rem/1 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin:0}
+.post{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;display:grid;gap:10px;min-width:0}
+.post.done{opacity:.55}
+.top{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.time{font-weight:600;font-variant-numeric:tabular-nums}
+.chip{font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--line);border-radius:999px;padding:2px 8px;color:var(--muted)}
+.chip.flag{border-color:var(--gold);color:var(--gold)}
+.title{font-weight:500;margin:0;overflow-wrap:anywhere}
+.files{display:flex;flex-wrap:wrap;gap:8px}
+.files a,.btn{font:500 .88rem var(--body);text-decoration:none;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 12px;cursor:pointer}
+.files a.main{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.btn.copy{background:var(--gold);border-color:var(--gold);color:#1b1404}
+a:focus-visible,.btn:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+details summary{cursor:pointer;color:var(--muted);font-size:.88rem}
+pre.cap{white-space:pre-wrap;font:14px/1.5 var(--body);margin:8px 0 0;background:var(--bg);border-radius:8px;padding:10px;overflow-wrap:anywhere;user-select:text}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.posted{display:flex;gap:6px;align-items:center;font-size:.88rem;color:var(--done)}
+.note{color:var(--muted);font-size:.85rem}
+</style>
+<div class="wrap">
+  <header>
+    <h1>Booked &amp; Paid posting plan</h1>
+    <p class="lede">Nov 14–29. Every post that hasn't gone up yet, in order, with its files and caption.</p>
+  </header>
+  <div class="how">
+    <b>How to save the files on your phone</b>
+    <ol>
+      <li>Tap <b>Video</b>. It opens in your browser. Tap the share icon, then <b>Save Video</b>. (Or press and hold the video, then Download.)</li>
+      <li>Tap <b>Cover</b> or a <b>Slide</b>. Press and hold the picture, then <b>Save to Photos</b>.</li>
+      <li>Tap <b>Copy caption</b> and paste it into Instagram.</li>
+      <li>For Reels: Edit cover, then Add from camera roll, and pick the Cover picture. Carousels: pick the slides in order.</li>
+    </ol>
+    <span class="note">Already on your page, so they're left out: the missed-call Reel and the recurring-client carousel.</span>
+  </div>
+  <div class="bar"><span class="count" id="count"></span><label class="toggle"><input type="checkbox" id="hide"> Hide posted</label></div>
+  <div id="days" style="display:grid;gap:28px"></div>
+</div>
+<script>
+const DATA=__DATA__;
+const NAMES={Sun:"Sunday",Mon:"Monday",Tue:"Tuesday",Wed:"Wednesday",Thu:"Thursday",Fri:"Friday",Sat:"Saturday"};
+function load(){try{return JSON.parse(localStorage.getItem("posted")||"{}")}catch(e){return {}}}
+function save(s){try{localStorage.setItem("posted",JSON.stringify(s))}catch(e){}}
+let posted=load(), hide=false;
+try{hide=localStorage.getItem("hide")==="1"}catch(e){}
+document.getElementById("hide").checked=hide;
+function el(t,c,txt){const e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e}
+function render(){
+  const root=document.getElementById("days");root.textContent="";let total=0,done=0;
+  for(const d of DATA){
+    const sec=el("section","day");
+    if(d.title){sec.append(el("h2","dayname",d.title));if(d.note)sec.append(el("p","note",d.note))}else{const [md,dw]=d.day.split("-");sec.append(el("h2","dayname",`${NAMES[dw]} · ${md.slice(0,3)} ${parseInt(md.slice(3))}`))}let shown=0;
+    for(const p of d.posts){
+      total++;const isDone=!!posted[p.id];if(isDone)done++;
+      if(hide&&isDone)continue;shown++;
+      const card=el("article","post"+(isDone?" done":""));
+      const top=el("div","top");top.append(el("span","time",p.time),el("span","chip",p.type));
+      if(p.flag)top.append(el("span","chip flag","Flagship"));
+      card.append(top,el("p","title",p.title));
+      const files=el("div","files");
+      p.files.forEach((f,i)=>{const a=el("a",i===0?"main":"",f[0]);a.href=f[1];a.target="_blank";a.rel="noopener";files.append(a)});
+      card.append(files);
+      const det=el("details");det.append(el("summary",null,"Show caption"));const pre=el("pre","cap",p.cap);det.append(pre);
+      const row=el("div","row");const copy=el("button","btn copy","Copy caption");copy.type="button";
+      copy.addEventListener("click",()=>{navigator.clipboard.writeText(p.cap).then(()=>{copy.textContent="Copied";setTimeout(()=>copy.textContent="Copy caption",1800)}).catch(()=>{det.open=true;const r=document.createRange();r.selectNodeContents(pre);const s=getSelection();s.removeAllRanges();s.addRange(r);copy.textContent="Selected, tap Copy"})});
+      const lab=el("label","posted");const cb=el("input");cb.type="checkbox";cb.id="p-"+p.id;cb.checked=isDone;
+      cb.addEventListener("change",()=>{if(cb.checked)posted[p.id]=1;else delete posted[p.id];save(posted);render()});
+      lab.append(cb,document.createTextNode("Posted"));row.append(copy,lab);
+      card.append(det,row);sec.append(card);
+    }
+    if(shown)root.append(sec);
+  }
+  document.getElementById("count").textContent=`${done} of ${total} posted`;
+}
+document.getElementById("hide").addEventListener("change",e=>{hide=e.target.checked;try{localStorage.setItem("hide",hide?"1":"0")}catch(x){}render()});
+render();
+</script>
+
+</body></html>
